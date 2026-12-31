@@ -1,0 +1,18 @@
+name: qemu-test
+on:
+  push:
+    branches: [qemu-test]
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install RISC-V compiler and emulator
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y gcc-riscv64-linux-gnu qemu-user-static
+      - name: Build and test with vectors (VLEN 256, like the X60)
+        run: |
+          make test TARGET_ARCH=riscv BUILD_TYPE=debug \
+            EXEC_WRAPPER="qemu-riscv64-static -cpu rv64,v=true,vlen=256"
