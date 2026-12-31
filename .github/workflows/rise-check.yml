@@ -1,0 +1,15 @@
+name: rise-check
+on:
+  push:
+    branches: [rise-test]
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04-riscv
+    steps:
+      - name: Show the CPU and its extensions
+        run: |
+          uname -m
+          nproc
+          lscpu
+          grep -m1 -i "^isa" /proc/cpuinfo
