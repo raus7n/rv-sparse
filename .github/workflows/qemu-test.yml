@@ -16,3 +16,4 @@ jobs:
         run: |
           make test TARGET_ARCH=riscv BUILD_TYPE=debug \
             EXEC_WRAPPER="qemu-riscv64-static -cpu rv64,v=true,vlen=256"
+          
