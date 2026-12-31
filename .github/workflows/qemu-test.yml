@@ -12,8 +12,12 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y gcc-riscv64-linux-gnu qemu-user-static
-      - name: Build and test with vectors (VLEN 256, like the X60)
+      - name: Build and test at three vector lengths
         run: |
-          make test TARGET_ARCH=riscv BUILD_TYPE=debug \
-            EXEC_WRAPPER="qemu-riscv64-static -cpu rv64,v=true,vlen=256"
+          for v in 128 256 512; do
+            echo "=== VLEN $v ==="
+            make clean
+            make test TARGET_ARCH=riscv BUILD_TYPE=debug \
+              EXEC_WRAPPER="qemu-riscv64-static -cpu rv64,v=true,vlen=$v"
+          done
           
